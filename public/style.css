@@ -1,0 +1,462 @@
+:root {
+  --card-radius: 0.9rem;
+  /* Pastel Palette (Light Mode) */
+  --pastel-bg: #f6e8d0;          /* Warm cream background */
+  --pastel-surface: #fffdf9;     /* Soft warm white cards */
+  --pastel-nav: #b8d4f4;         /* Pastel blue taskbar */
+  --pastel-nav-text: #1e3554;
+  --pastel-green: #b9e6c9;       /* Pastel green student registration */
+  --pastel-green-dark: #93d4aa;
+  --pastel-green-text: #1b4d32;
+  --pastel-mint: #b8e6d5;
+  --pastel-mint-text: #1f5f4a;
+  --pastel-peach: #ffdfb8;
+  --pastel-peach-text: #7a4c14;
+  --pastel-rose: #f7c6d0;
+  --pastel-rose-text: #7a283b;
+  --pastel-lavender: #e5ddf8;
+  --pastel-ink: #34314c;
+}
+
+body,
+body.bg-body-tertiary {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--pastel-bg) !important;
+  color: var(--pastel-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Taskbar / Navbar - Pastel Blue */
+.navbar.bg-dark {
+  background-color: var(--pastel-nav) !important;
+  border-bottom: 1px solid rgba(30, 53, 84, 0.12);
+}
+
+.navbar.bg-dark .navbar-brand,
+.navbar.bg-dark .form-check-label {
+  color: var(--pastel-nav-text) !important;
+}
+
+.navbar .btn-outline-warning {
+  color: var(--pastel-peach-text);
+  border-color: #e6b880;
+  background-color: var(--pastel-peach);
+}
+
+.navbar .btn-outline-warning:hover {
+  background-color: #f6cfa0;
+  color: var(--pastel-peach-text);
+}
+
+/* Cards & Headers */
+.card {
+  border-radius: var(--card-radius);
+  background-color: var(--pastel-surface);
+  border: 1px solid rgba(52, 49, 76, 0.08) !important;
+  box-shadow: 0 4px 14px rgba(52, 49, 76, 0.05) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+/* Student Registration Card Header - Pastel Green */
+.card-header.bg-primary {
+  background-color: var(--pastel-green) !important;
+  color: var(--pastel-green-text) !important;
+  border-bottom: 1px solid rgba(27, 77, 50, 0.12);
+}
+
+/* Stats Table Header */
+.card-header.bg-dark {
+  background-color: var(--pastel-lavender) !important;
+  color: var(--pastel-ink) !important;
+  border-bottom: none;
+}
+
+/* Department Limit Banner */
+.bg-warning-subtle {
+  background-color: var(--pastel-peach) !important;
+}
+
+.border-warning {
+  border-color: #f0c996 !important;
+}
+
+.text-warning-emphasis {
+  color: var(--pastel-peach-text) !important;
+}
+
+/* Event Cards */
+.event-card {
+  border-top: 5px solid var(--pastel-nav) !important;
+}
+
+.event-card.event-full {
+  border-top-color: var(--pastel-rose) !important;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(52, 49, 76, 0.09) !important;
+}
+
+/* Progress Bar */
+.progress {
+  height: 9px;
+  border-radius: 999px;
+  background-color: #efe9dc;
+}
+
+.progress-bar.bg-primary {
+  background-color: #8ab8ec !important;
+}
+
+.progress-bar.bg-danger {
+  background-color: #f2a6b8 !important;
+}
+
+/* Buttons - Register Student in Pastel Green */
+.btn-primary {
+  background-color: var(--pastel-green);
+  border-color: var(--pastel-green-dark);
+  color: var(--pastel-green-text);
+}
+
+.btn-primary:hover {
+  background-color: #a3dcba;
+  border-color: #7bc898;
+  color: #143b26;
+}
+
+.btn-dark {
+  background-color: var(--pastel-nav);
+  border-color: #96bbe6;
+  color: var(--pastel-nav-text);
+}
+
+.btn-dark:hover {
+  background-color: #9ec3ec;
+  color: #14263f;
+}
+
+.btn-outline-danger {
+  color: var(--pastel-rose-text);
+  border-color: #e9a3b3;
+  background-color: #fdecef;
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--pastel-rose);
+  border-color: #e28fa3;
+  color: var(--pastel-rose-text);
+}
+
+/* Badges */
+.badge.bg-success {
+  background-color: var(--pastel-mint) !important;
+  color: var(--pastel-mint-text) !important;
+}
+
+.badge.bg-danger {
+  background-color: var(--pastel-rose) !important;
+  color: var(--pastel-rose-text) !important;
+}
+
+.badge.bg-warning {
+  background-color: var(--pastel-peach) !important;
+  color: var(--pastel-peach-text) !important;
+}
+
+.badge.bg-secondary {
+  background-color: var(--pastel-lavender) !important;
+  color: var(--pastel-ink) !important;
+}
+
+.badge-status-confirmed {
+  background-color: var(--pastel-mint);
+  color: var(--pastel-mint-text);
+  border: 1px solid #9bd8c2;
+}
+
+.badge-status-waitlist {
+  background-color: var(--pastel-peach);
+  color: var(--pastel-peach-text);
+  border: 1px solid #f0c996;
+}
+
+/* Tables */
+.table-dark {
+  --bs-table-bg: var(--pastel-nav);
+  --bs-table-color: var(--pastel-nav-text);
+  --bs-table-border-color: rgba(30, 53, 84, 0.1);
+}
+
+/* =========================================================
+   3 Distinct Colors for Event Cards (Light Mode)
+   ========================================================= */
+
+/* Card 1 (E101 Hackathon) - Pastel Rose */
+#eventCardsContainer > div:nth-child(1) .event-card {
+  border-top: 5px solid #f7c6d0 !important;
+  background-color: #fff6f8 !important;
+}
+#eventCardsContainer > div:nth-child(1) .event-card .progress-bar {
+  background-color: #f29db0 !important;
+}
+
+/* Card 2 (E102 AI Workshop) - Pastel Blue */
+#eventCardsContainer > div:nth-child(2) .event-card {
+  border-top: 5px solid #b8d4f4 !important;
+  background-color: #f4f9ff !important;
+}
+#eventCardsContainer > div:nth-child(2) .event-card .progress-bar {
+  background-color: #7eb0ea !important;
+}
+
+/* Card 3 (E103 Web Development) - Pastel Mint/Green */
+#eventCardsContainer > div:nth-child(3) .event-card {
+  border-top: 5px solid #b9e6c9 !important;
+  background-color: #f3fbf6 !important;
+}
+#eventCardsContainer > div:nth-child(3) .event-card .progress-bar {
+  background-color: #79cc9a !important;
+}
+
+/* =========================================================
+   ELEGANT DARK MODE (Deep Slate Obsidian + Muted Accents)
+   ========================================================= */
+[data-bs-theme="dark"] {
+  --dm-bg: #0f1117;
+  --dm-surface: #171a23;
+  --dm-surface-elevated: #1e222e;
+  --dm-border: rgba(255, 255, 255, 0.08);
+  --dm-text: #e6e9f2;
+  --dm-text-muted: #9aa3b8;
+  --dm-blue: #60a5fa;
+  --dm-emerald: #34d399;
+  --dm-emerald-soft: rgba(52, 211, 153, 0.14);
+  --dm-amber: #fbbf24;
+  --dm-amber-soft: rgba(251, 191, 36, 0.14);
+  --dm-rose: #fb7185;
+  --dm-rose-soft: rgba(251, 113, 133, 0.14);
+  --dm-slate-accent: #272d3d;
+}
+
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] body.bg-body-tertiary {
+  background-color: var(--dm-bg) !important;
+  color: var(--dm-text);
+}
+
+/* Navbar */
+[data-bs-theme="dark"] .navbar.bg-dark {
+  background-color: rgba(23, 26, 35, 0.92) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--dm-border);
+}
+
+[data-bs-theme="dark"] .navbar.bg-dark .navbar-brand,
+[data-bs-theme="dark"] .navbar.bg-dark .form-check-label {
+  color: var(--dm-text) !important;
+}
+
+[data-bs-theme="dark"] .navbar .btn-outline-warning {
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.35);
+  background-color: var(--dm-amber-soft);
+}
+
+[data-bs-theme="dark"] .navbar .btn-outline-warning:hover {
+  background-color: rgba(251, 191, 36, 0.25);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+}
+
+/* Cards & Headers */
+[data-bs-theme="dark"] .card {
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+[data-bs-theme="dark"] .card-header.bg-primary {
+  background-color: #162b26 !important;
+  color: #6ee7b7 !important;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+[data-bs-theme="dark"] .card-header.bg-dark {
+  background-color: var(--dm-surface-elevated) !important;
+  color: var(--dm-text) !important;
+  border-bottom: 1px solid var(--dm-border);
+}
+
+[data-bs-theme="dark"] .card-footer {
+  background-color: var(--dm-surface) !important;
+  border-top: 1px solid var(--dm-border);
+  color: var(--dm-text-muted) !important;
+}
+
+/* 3 Distinct Event Cards (Dark Mode) */
+[data-bs-theme="dark"] .event-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-bs-theme="dark"] #eventCardsContainer > div:nth-child(1) .event-card {
+  border-top: 4px solid #fb7185 !important;
+  background-color: #21171c !important;
+}
+[data-bs-theme="dark"] #eventCardsContainer > div:nth-child(1) .event-card .progress-bar {
+  background-color: #fb7185 !important;
+}
+
+[data-bs-theme="dark"] #eventCardsContainer > div:nth-child(2) .event-card {
+  border-top: 4px solid #60a5fa !important;
+  background-color: #161d29 !important;
+}
+[data-bs-theme="dark"] #eventCardsContainer > div:nth-child(2) .event-card .progress-bar {
+  background-color: #60a5fa !important;
+}
+
+[data-bs-theme="dark"] #eventCardsContainer > div:nth-child(3) .event-card {
+  border-top: 4px solid #34d399 !important;
+  background-color: #15221e !important;
+}
+[data-bs-theme="dark"] #eventCardsContainer > div:nth-child(3) .event-card .progress-bar {
+  background-color: #34d399 !important;
+}
+
+/* Dept Limit Banner */
+[data-bs-theme="dark"] .bg-warning-subtle {
+  background-color: var(--dm-amber-soft) !important;
+  border-color: rgba(251, 191, 36, 0.28) !important;
+}
+
+[data-bs-theme="dark"] .text-warning-emphasis {
+  color: #fcd34d !important;
+}
+
+/* Progress Bars */
+[data-bs-theme="dark"] .progress {
+  background-color: #252938;
+}
+
+/* Form Controls */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-bs-theme="dark"] .input-group-text {
+  background-color: #12151e;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--dm-text);
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+  background-color: #141822;
+  border-color: var(--dm-emerald);
+  box-shadow: 0 0 0 0.2rem rgba(52, 211, 153, 0.18);
+  color: var(--dm-text);
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+  color: #6b7280;
+}
+
+/* Buttons */
+[data-bs-theme="dark"] .btn-primary {
+  background-color: #1d4d3e;
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #d1fae5;
+}
+
+[data-bs-theme="dark"] .btn-primary:hover {
+  background-color: #24634f;
+  border-color: var(--dm-emerald);
+  color: #ecfdf5;
+}
+
+[data-bs-theme="dark"] .btn-dark {
+  background-color: var(--dm-slate-accent);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--dm-text);
+}
+
+[data-bs-theme="dark"] .btn-dark:hover {
+  background-color: #323a4f;
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.35);
+  background-color: var(--dm-rose-soft);
+}
+
+[data-bs-theme="dark"] .btn-outline-danger:hover {
+  background-color: rgba(251, 113, 133, 0.26);
+  border-color: var(--dm-rose);
+  color: #ffe4e6;
+}
+
+/* Badges */
+[data-bs-theme="dark"] .badge.bg-success {
+  background-color: var(--dm-emerald-soft) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+[data-bs-theme="dark"] .badge.bg-danger {
+  background-color: var(--dm-rose-soft) !important;
+  color: #fda4af !important;
+  border: 1px solid rgba(251, 113, 133, 0.3);
+}
+
+[data-bs-theme="dark"] .badge.bg-warning {
+  background-color: var(--dm-amber-soft) !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+[data-bs-theme="dark"] .badge.bg-secondary {
+  background-color: #252b3b !important;
+  color: #c7d2fe !important;
+  border: 1px solid rgba(199, 210, 254, 0.18);
+}
+
+[data-bs-theme="dark"] .badge-status-confirmed {
+  background-color: var(--dm-emerald-soft);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+[data-bs-theme="dark"] .badge-status-waitlist {
+  background-color: var(--dm-amber-soft);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+/* Tables */
+[data-bs-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.025);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.045);
+  --bs-table-border-color: var(--dm-border);
+  color: var(--dm-text);
+}
+
+[data-bs-theme="dark"] .table-dark {
+  --bs-table-bg: var(--dm-surface-elevated);
+  --bs-table-color: var(--dm-text);
+  --bs-table-border-color: var(--dm-border);
+}
+
+[data-bs-theme="dark"] .text-body-secondary {
+  color: var(--dm-text-muted) !important;
+}
+
+@media (max-width: 576px) {
+  .navbar-brand span {
+    font-size: 1rem;
+  }
+  table {
+    font-size: 0.875rem;
+  }
+}

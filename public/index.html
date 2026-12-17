@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Event Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-body-tertiary">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-calendar2-check-fill text-warning"></i>
+        <span>Smart Campus Events</span>
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <div class="form-check form-switch text-light mb-0 d-flex align-items-center gap-2">
+          <input class="form-check-input mt-0" type="checkbox" role="switch" id="darkModeSwitch" aria-label="Toggle dark mode" />
+          <label class="form-check-label small user-select-none" for="darkModeSwitch" id="darkModeLabel">
+            <i class="bi bi-moon-stars-fill text-warning"></i> Dark
+          </label>
+        </div>
+        <button id="btnResetDemo" class="btn btn-outline-warning btn-sm">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset Sample Data
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div id="alertContainer" class="mb-3"></div>
+
+    <section class="mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h4 class="fw-bold mb-0">Available Campus Events & Live Capacity</h4>
+          <small class="text-body-secondary">Tracks confirmed seats, FIFO waiting lists, and department quotas in real time</small>
+        </div>
+        <div class="card border-warning shadow-sm px-3 py-2 bg-warning-subtle">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <label for="deptLimitInput" class="fw-semibold small mb-0 text-warning-emphasis">
+              <i class="bi bi-shield-lock-fill text-warning"></i> Max Seats / Dept / Event:
+            </label>
+            <input type="number" id="deptLimitInput" class="form-control form-control-sm" style="width: 75px;" min="1" max="50" />
+            <button id="btnSaveDeptLimit" class="btn btn-dark btn-sm">Apply</button>
+          </div>
+        </div>
+      </div>
+      <div id="eventCardsContainer" class="row g-3"></div>
+    </section>
+
+    <section class="row g-4 mb-4">
+      <div class="col-12 col-lg-5">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-header bg-primary text-white fw-semibold">
+            <i class="bi bi-person-plus-fill me-1"></i> Student Event Registration
+          </div>
+          <div class="card-body">
+            <form id="registrationForm" novalidate>
+              <div class="mb-3">
+                <label for="studentId" class="form-label fw-semibold">Student ID <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="studentId" placeholder="e.g., 106 or 23R11A04G0" required />
+                <div class="invalid-feedback">Enter a valid Student ID (letters/numbers only).</div>
+              </div>
+              <div class="mb-3">
+                <label for="studentName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="studentName" placeholder="e.g., Ananya Sharma" required />
+                <div class="invalid-feedback">Enter a valid name (at least 2 letters).</div>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-6">
+                  <label for="studentDept" class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+                  <select class="form-select" id="studentDept" required>
+                    <option value="">Choose Dept...</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="CSM">CSM</option>
+                    <option value="IT">IT</option>
+                    <option value="EEE">EEE</option>
+                    <option value="MECH">MECH</option>
+                  </select>
+                  <div class="invalid-feedback">Select a department.</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="eventSelect" class="form-label fw-semibold">Select Event <span class="text-danger">*</span></label>
+                  <select class="form-select" id="eventSelect" required></select>
+                  <div class="invalid-feedback">Select an event.</div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="studentEmail" class="form-label fw-semibold">College Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="studentEmail" placeholder="e.g., ananya@college.edu" required />
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                <i class="bi bi-check-circle me-1"></i> Register Student
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-header bg-dark text-white fw-semibold d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-bar-chart-fill me-1 text-warning"></i> Event-Wise Registration Statistics</span>
+            <span id="overallSummaryBadge" class="badge bg-warning text-dark"></span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Event ID</th>
+                    <th>Event Name</th>
+                    <th class="text-center">Max Seats</th>
+                    <th class="text-center">Confirmed</th>
+                    <th class="text-center">Available</th>
+                    <th class="text-center">Waitlisted</th>
+                    <th>Dept Breakdown</th>
+                  </tr>
+                </thead>
+                <tbody id="statsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer bg-body small text-body-secondary">
+            <i class="bi bi-info-circle me-1"></i>
+            <strong>Rule:</strong> Registrations beyond event capacity or the per-department quota automatically join the FIFO waiting list. Canceling a confirmed seat promotes the earliest eligible waitlisted student.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm border-0">
+      <div class="card-header bg-body py-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-12 col-xl-4">
+            <h5 class="fw-bold mb-0"><i class="bi bi-people-fill me-1 text-primary"></i> Student Registrations & Waiting List</h5>
+          </div>
+          <div class="col-12 col-md-4 col-xl-3">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="text" id="searchStudentId" class="form-control" placeholder="Search by Student ID..." />
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <select id="filterEvent" class="form-select form-select-sm">
+              <option value="ALL">All Events</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <select id="filterDept" class="form-select form-select-sm">
+              <option value="ALL">All Departments</option>
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="CSM">CSM</option>
+              <option value="IT">IT</option>
+              <option value="EEE">EEE</option>
+              <option value="MECH">MECH</option>
+            </select>
+          </div>
+          <div class="col-12 col-xl-1 text-end">
+            <button id="btnClearFilters" class="btn btn-outline-secondary btn-sm w-100">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Event</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody id="registrationsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
