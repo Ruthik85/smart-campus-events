@@ -1,4 +1,4 @@
-# Smart Campus Event Management System (Phase 2)
+# Smart Campus Event Management System
 
 Full-stack upgrade of the Smart Campus Event Management System migrating from **LocalStorage** to **MongoDB** with an **Express + Mongoose** backend and **Vanilla JavaScript (Fetch API)** frontend.
 
