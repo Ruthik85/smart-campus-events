@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Smart Campus Event Management System (Phase 2)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ],
+  "item": [
+    {
+      "name": "1. Get Events & Live Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/events"
+      }
+    },
+    {
+      "name": "2. Register Student (with Idempotency-Key)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "demo-key-106-E103" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"106\",\n  \"name\": \"Ananya\",\n  \"dept\": \"CSE\",\n  \"eventId\": \"E103\",\n  \"email\": \"ananya106@campus.edu\"\n}"
+        },
+        "url": "{{baseUrl}}/api/registrations"
+      }
+    },
+    {
+      "name": "3. Get Active Registrations (Filtered)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/registrations?eventId=E101&dept=CSE"
+      }
+    },
+    {
+      "name": "4. Update Dept Limit (Surprise Change)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"deptLimit\": 2 }"
+        },
+        "url": "{{baseUrl}}/api/settings/dept-limit"
+      }
+    },
+    {
+      "name": "5. Cancel Registration (Soft Delete + FIFO Promote)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/registrations/101/E101"
+      }
+    },
+    {
+      "name": "6. Audit Logs by Record ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auditlogs?recordId=101_E101"
+      }
+    },
+    {
+      "name": "7. Import from LocalStorage (Idempotent Migration)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deptLimit\": 2,\n  \"events\": [\n    { \"id\": \"E101\", \"name\": \"Hackathon\", \"maxSeats\": 3 }\n  ],\n  \"registrations\": [\n    { \"studentId\": \"101\", \"name\": \"Rahul\", \"dept\": \"CSE\", \"email\": \"rahul101@campus.edu\", \"eventId\": \"E101\", \"status\": \"CONFIRMED\", \"timestamp\": 1700000001000 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/import"
+      }
+    },
+    {
+      "name": "8. Reset Sample Data",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/registrations/reset-demo"
+      }
+    }
+  ]
+}
